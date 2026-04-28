@@ -1,0 +1,103 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - Simulador TDD</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+
+    <style>
+        .navbar-brand {
+            font-weight: bold;
+            color: #17a2b8 !important;
+        }
+
+        .nav-link:hover {
+            color: #17a2b8 !important;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f7f6;
+        }
+
+        .card {
+            border-radius: 15px;
+            transition: transform 0.2s;
+        }
+
+            .card:hover {
+                transform: translateY(-5px);
+            }
+
+        .btn-primary {
+            background-color: #4e73df;
+            border: none;
+            border-radius: 10px;
+        }
+
+        /* Estilos básicos de ubicación para la IA */
+        df-messenger {
+            --df-messenger-button-titlebar-color: #0062ff;
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 9999;
+        }
+    </style>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark">
+        <div class="container">
+            @Html.ActionLink("SIMULADOR MKT", "Index", "Simulador", new { area = "" }, new { @class = "navbar-brand" })
+
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Alternar navegación" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
+                <ul class="navbar-nav flex-grow-1">
+                    <li>@Html.ActionLink("Inicio", "Index", "Simulador", new { area = "" }, new { @class = "nav-link" })</li>
+                    <li>@Html.ActionLink("Nueva Decisión", "Crear", "Simulador", new { area = "" }, new { @class = "nav-link" })</li>
+                    <li>@Html.ActionLink("Ver Resultados", "Dashboard", "Simulador", new { id = 1 }, new { @class = "nav-link" })</li>
+                    <li>@Html.ActionLink("Historial", "Historial", "Simulador", new { area = "" }, new { @class = "nav-link" })</li>
+                    <li class="nav-item">
+                        <a class="nav-link text-warning fw-bold" href="@Url.Action("Ranking", "Simulador")">
+                            <i class="fas fa-crown me-1"></i> Ver Ganadores
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container body-content">
+        @RenderBody()
+        <hr />
+        <footer>
+            <p>&copy; @DateTime.Now.Year - Simulador de Toma de Decisiones de Marketing</p>
+        </footer>
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+
+    <script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
+    <df-messenger intent="WELCOME"
+                  chat-title="Asistente de Marketing"
+                  agent-id="c29fe106-d7b3-4c7c-b2ba-d2497fa3acbd"
+                  language-code="es"
+                  chat-icon="https://cdn-icons-png.flaticon.com/512/2040/2040946.png">
+    </df-messenger>
+
+</body>
+</html>
